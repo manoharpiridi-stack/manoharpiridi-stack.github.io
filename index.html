@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murali AI Labs: practical software for teams and AI builders</title>
+<meta name="description" content="Murali AI Labs makes focused software: RoleTime for Jira, plus free, open-source tools for developers who build with large language models.">
+<link rel="canonical" href="https://muraliailabs.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Murali AI Labs">
+<meta property="og:description" content="Focused software: RoleTime for Jira, plus free tools for developers who build with large language models.">
+<meta property="og:url" content="https://muraliailabs.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#ffffff;--soft:#f7f8f9;--fg:#172b4d;--muted:#44546f;--line:#dcdfe4;--accent:#0c66e4;--badge:#e9f2ff;--badge-fg:#0055cc;--free:#dcfff1;--free-fg:#216e4e}
+@media (prefers-color-scheme: dark){:root{--bg:#1d2125;--soft:#22272b;--fg:#dee4ea;--muted:#9fadbc;--line:#38414a;--accent:#579dff;--badge:#1c2b41;--badge-fg:#85b8ff;--free:#1c3329;--free-fg:#7ee2b8}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header img{width:36px;height:36px}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+header nav a{text-decoration:none}
+.hero{padding-top:64px;padding-bottom:48px}
+.hero h1{font-size:40px;line-height:1.15;margin:0 0 16px;max-width:720px}
+.hero p{font-size:19px;color:var(--muted);margin:0;max-width:680px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.card h3{font-size:20px;margin:10px 0 8px}
+.card p{margin:0 0 14px;color:var(--muted)}
+.card .links{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;font-weight:600}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--badge);color:var(--badge-fg)}
+.badge.free{background:var(--free);color:var(--free-fg)}
+.about p,.contact p{max-width:720px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-top:20px;padding-bottom:32px}
+@media (max-width:600px){.hero{padding-top:40px;padding-bottom:32px}.hero h1{font-size:30px}.hero p{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<img src="favicon.svg" alt="">
+<a class="brand" href="/">Murali AI Labs</a>
+<nav><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<h1>Practical software for teams and AI builders</h1>
+<p>Murali AI Labs makes focused tools that each do one job well: a Jira app for planning work by role, and free, open-source tools for developers who build with large language models.</p>
+</div>
+
+<section id="products"><div class="wrap">
+<h2>Products</h2>
+<div class="cards">
+
+<div class="card">
+<span class="badge">Coming soon to the Atlassian Marketplace</span>
+<h3>RoleTime for Jira</h3>
+<p>Give every role on an issue its own person, estimate and logged time, and see each role's workload by sprint. Moving from Tracking &amp; Estimation for Jira? RoleTime imports its data in one click. Role data stays in your own Jira, and nothing is sent outside Atlassian.</p>
+<div class="links"><a href="/roletime/">User guide</a><a href="/roletime/privacy.html">Privacy policy</a></div>
+</div>
+
+<div class="card">
+<span class="badge free">Free, open source (MIT)</span>
+<h3>LLM Token Guard</h3>
+<p>A zero-dependency circuit breaker for LLM API spend: a US-dollar budget cap and agent loop detection, in Python and TypeScript.</p>
+<div class="links"><a href="https://github.com/manoharpiridi-stack/llm-token-guard">Get it on GitHub</a></div>
+</div>
+
+<div class="card">
+<span class="badge free">Free</span>
+<h3>LLM Cost Calculator</h3>
+<p>Estimate and compare LLM API costs across OpenAI, Anthropic Claude and Google Gemini models, so you can plan your AI budget before you build. No sign-up needed.</p>
+<div class="links"><a href="/llm-cost-calculator/">Open the calculator</a></div>
+</div>
+
+</div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+<h2>About</h2>
+<p>Murali AI Labs is run by <strong>Piridi Murali Manohar Kumar</strong>, an independent software developer. Apps sold through the Atlassian Marketplace are listed under that name.</p>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>Contact</h2>
+<p>Support and general questions: <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>. We aim to reply within one business day (Monday to Friday, 10:00 to 18:00, GMT+5:30).</p>
+<p>To report a security issue, email the same address with "Security" in the subject line.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Piridi Murali Manohar Kumar (Murali AI Labs).<br>Atlassian and Jira are trademarks of Atlassian. Other product names belong to their owners.<br>This website uses no cookies or analytics. It is hosted on GitHub Pages; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</div></footer>
+</body>
+</html>
