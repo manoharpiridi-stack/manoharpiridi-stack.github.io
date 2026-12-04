@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0c66e4"/><path d="M15 47V17h7l10 14 10-14h7v30h-7V30l-10 13-10-13v17z" fill="#fff"/><circle cx="51" cy="13" r="4" fill="#7ee2b8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111B33"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cobalt" x1="32" y1="18" x2="50" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="32" y1="10.5" x2="32" y2="24.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="15" fill="url(#glow)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Left ribbon (crisp white) -->
+  <path d="M14 47V19.6C14 18 15.8 17.1 17.1 18.1L32 30.2V39.2L21.5 30.8V47H14Z" fill="#FFFFFF"/>
+  <!-- Right ribbon (luminous cobalt) -->
+  <path d="M50 47V19.6C50 18 48.2 17.1 46.9 18.1L32 30.2V39.2L42.5 30.8V47H50Z" fill="url(#cobalt)"/>
+  <!-- Center fold accent -->
+  <path d="M32 30.2V39.2" stroke="#0B1220" stroke-opacity="0.28" stroke-width="1"/>
+  <!-- Warm gold 4-point AI spark -->
+  <path d="M32 10.8C32.35 14.9 34.4 17 38.4 17.35C34.4 17.7 32.35 19.8 32 23.9C31.65 19.8 29.6 17.7 25.6 17.35C29.6 17 31.65 14.9 32 10.8Z" fill="url(#gold)"/>
+</svg>

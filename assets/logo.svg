@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Murali AI Labs logo">
+  <defs>
+    <linearGradient id="mal-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111B33"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+    <radialGradient id="mal-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mal-cobalt" x1="32" y1="18" x2="50" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="mal-gold" x1="32" y1="10.5" x2="32" y2="24.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#mal-bg)"/>
+  <rect width="64" height="64" rx="15" fill="url(#mal-glow)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M14 47V19.6C14 18 15.8 17.1 17.1 18.1L32 30.2V39.2L21.5 30.8V47H14Z" fill="#FFFFFF"/>
+  <path d="M50 47V19.6C50 18 48.2 17.1 46.9 18.1L32 30.2V39.2L42.5 30.8V47H50Z" fill="url(#mal-cobalt)"/>
+  <path d="M32 30.2V39.2" stroke="#0B1220" stroke-opacity="0.28" stroke-width="1"/>
+  <path d="M32 10.8C32.35 14.9 34.4 17 38.4 17.35C34.4 17.7 32.35 19.8 32 23.9C31.65 19.8 29.6 17.7 25.6 17.35C29.6 17 31.65 14.9 32 10.8Z" fill="url(#mal-gold)"/>
+</svg>

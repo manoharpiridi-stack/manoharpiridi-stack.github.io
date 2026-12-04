@@ -1,22 +1,80 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Murali AI Labs</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-:root{--bg:#ffffff;--fg:#172b4d;--muted:#44546f;--accent:#0c66e4}
-@media (prefers-color-scheme: dark){:root{--bg:#1d2125;--fg:#dee4ea;--muted:#9fadbc;--accent:#579dff}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:80px 20px}
-h1{font-size:30px;margin:0 0 12px}p{color:var(--muted)}a{color:var(--accent)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Murali AI Labs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1220'/%3E%3Cpath d='M14 47V19.6C14 18 15.8 17.1 17.1 18.1L32 30.2V39.2L21.5 30.8V47H14Z' fill='%23FFF'/%3E%3Cpath d='M50 47V19.6C50 18 48.2 17.1 46.9 18.1L32 30.2V39.2L42.5 30.8V47H50Z' fill='%233B82F6'/%3E%3Cpath d='M32 10.8C32.35 14.9 34.4 17 38.4 17.35C34.4 17.7 32.35 19.8 32 23.9C31.65 19.8 29.6 17.7 25.6 17.35C29.6 17 31.65 14.9 32 10.8Z' fill='%23F59E0B'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fafaf8;--surface:#ffffff;--ink:#0b1220;--muted:#556277;--border:#e2e8f0;--border-strong:#cbd5e1;--accent:#2563eb;--accent-soft:#eff6ff;--accent-ink:#1e40af;--shadow:0 12px 32px rgba(11,18,32,0.08)}
+    @media (prefers-color-scheme:dark){:root{--bg:#090d16;--surface:#111827;--ink:#f8fafc;--muted:#94a3b8;--border:rgba(148,163,184,0.16);--border-strong:rgba(148,163,184,0.28);--accent:#60a5fa;--accent-soft:rgba(37,99,235,0.18);--accent-ink:#bfdbfe;--shadow:0 16px 40px rgba(0,0,0,0.45)}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    header{border-bottom:1px solid var(--border);background:var(--surface)}
+    .header-inner{max-width:1140px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.02em}
+    main{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;padding:48px 24px}
+    .card{max-width:540px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:40px 32px;text-align:center;box-shadow:var(--shadow)}
+    .mark{margin:0 auto 18px;display:block;border-radius:13px;box-shadow:0 8px 20px rgba(11,18,32,0.18)}
+    .eyebrow{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);padding:5px 12px;border-radius:999px}
+    h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:32px;letter-spacing:-0.025em;line-height:1.15;margin:14px 0 12px}
+    p{margin:0 0 26px;color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:10px;font-family:"Plus Jakarta Sans",sans-serif;font-size:14.5px;font-weight:600;border:1px solid transparent;transition:transform 0.15s ease,background-color 0.15s ease,border-color 0.15s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:linear-gradient(135deg,#2563eb 0%,#3b5bdb 55%,#4f46e5 100%);color:#ffffff;box-shadow:0 8px 20px -6px rgba(37,99,235,0.55)}
+    .btn-primary:hover{color:#ffffff;box-shadow:0 12px 24px -6px rgba(37,99,235,0.7)}
+    .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--border-strong)}
+    .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+  </style>
 </head>
 <body>
-<main>
-<h1>Page not found</h1>
-<p>This page doesn't exist. Try the <a href="/">Murali AI Labs home page</a>, the <a href="/roletime/">RoleTime user guide</a>, or email <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>.</p>
-</main>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Murali AI Labs Home">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="h-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#111B33"/><stop offset="100%" stop-color="#0B1220"/></linearGradient>
+            <linearGradient id="h-cb" x1="32" y1="18" x2="50" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+            <linearGradient id="h-gd" x1="32" y1="10.5" x2="32" y2="24.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#h-bg)"/>
+          <path d="M14 47V19.6C14 18 15.8 17.1 17.1 18.1L32 30.2V39.2L21.5 30.8V47H14Z" fill="#FFFFFF"/>
+          <path d="M50 47V19.6C50 18 48.2 17.1 46.9 18.1L32 30.2V39.2L42.5 30.8V47H50Z" fill="url(#h-cb)"/>
+          <path d="M32 10.8C32.35 14.9 34.4 17 38.4 17.35C34.4 17.7 32.35 19.8 32 23.9C31.65 19.8 29.6 17.7 25.6 17.35C29.6 17 31.65 14.9 32 10.8Z" fill="url(#h-gd)"/>
+        </svg>
+        Murali AI Labs
+      </a>
+      <a class="btn btn-secondary" href="/">Back to Home</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <svg class="mark" width="52" height="52" viewBox="0 0 64 64" fill="none" role="img" aria-label="Murali AI Labs logo">
+        <defs>
+          <linearGradient id="c-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#111B33"/><stop offset="100%" stop-color="#0B1220"/></linearGradient>
+          <linearGradient id="c-cb" x1="32" y1="18" x2="50" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+          <linearGradient id="c-gd" x1="32" y1="10.5" x2="32" y2="24.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="15" fill="url(#c-bg)"/>
+        <path d="M14 47V19.6C14 18 15.8 17.1 17.1 18.1L32 30.2V39.2L21.5 30.8V47H14Z" fill="#FFFFFF"/>
+        <path d="M50 47V19.6C50 18 48.2 17.1 46.9 18.1L32 30.2V39.2L42.5 30.8V47H50Z" fill="url(#c-cb)"/>
+        <path d="M32 10.8C32.35 14.9 34.4 17 38.4 17.35C34.4 17.7 32.35 19.8 32 23.9C31.65 19.8 29.6 17.7 25.6 17.35C29.6 17 31.65 14.9 32 10.8Z" fill="url(#c-gd)"/>
+      </svg>
+      <span class="eyebrow">404 · Not Found</span>
+      <h1>This page doesn't exist</h1>
+      <p>The link may have moved or been mistyped. Try the Murali AI Labs home page, the RoleTime for Jira user guide, or email <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Go to Home Page</a>
+        <a class="btn btn-secondary" href="/roletime/">RoleTime User Guide</a>
+        <a class="btn btn-secondary" href="/roletime/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

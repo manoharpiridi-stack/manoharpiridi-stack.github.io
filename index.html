@@ -1,103 +1,671 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murali AI Labs: practical software for teams and AI builders</title>
-<meta name="description" content="Murali AI Labs makes focused software: RoleTime for Jira, plus free, open-source tools for developers who build with large language models.">
-<link rel="canonical" href="https://muraliailabs.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Murali AI Labs">
-<meta property="og:description" content="Focused software: RoleTime for Jira, plus free tools for developers who build with large language models.">
-<meta property="og:url" content="https://muraliailabs.com/">
-<meta property="og:image" content="https://muraliailabs.com/logo-512.png">
-<link rel="apple-touch-icon" href="logo-512.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-:root{--bg:#ffffff;--soft:#f7f8f9;--fg:#172b4d;--muted:#44546f;--line:#dcdfe4;--accent:#0c66e4;--badge:#e9f2ff;--badge-fg:#0055cc;--free:#dcfff1;--free-fg:#216e4e}
-@media (prefers-color-scheme: dark){:root{--bg:#1d2125;--soft:#22272b;--fg:#dee4ea;--muted:#9fadbc;--line:#38414a;--accent:#579dff;--badge:#1c2b41;--badge-fg:#85b8ff;--free:#1c3329;--free-fg:#7ee2b8}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-header img{width:36px;height:36px}
-.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none}
-header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
-header nav a{text-decoration:none}
-.hero{padding-top:64px;padding-bottom:48px}
-.hero h1{font-size:40px;line-height:1.15;margin:0 0 16px;max-width:720px}
-.hero p{font-size:19px;color:var(--muted);margin:0;max-width:680px}
-section{padding:40px 0;border-top:1px solid var(--line)}
-h2{font-size:26px;margin:0 0 20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
-.card h3{font-size:20px;margin:10px 0 8px}
-.card p{margin:0 0 14px;color:var(--muted)}
-.card .links{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;font-weight:600}
-.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--badge);color:var(--badge-fg)}
-.badge.free{background:var(--free);color:var(--free-fg)}
-.about p,.contact p{max-width:720px}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .wrap{padding-top:20px;padding-bottom:32px}
-@media (max-width:600px){.hero{padding-top:40px;padding-bottom:32px}.hero h1{font-size:30px}.hero p{font-size:17px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murali AI Labs — Practical software for Jira teams and AI builders</title>
+  <meta name="description" content="Murali AI Labs builds focused, privacy-first software: RoleTime for Jira on Atlassian Forge, free open-source AI developer tools, and custom business websites, local SEO, AI voice assistants, and web apps.">
+  <link rel="canonical" href="https://muraliailabs.com/">
+
+  <!-- Open Graph & Social Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Murali AI Labs">
+  <meta property="og:title" content="Murali AI Labs — Practical software for Jira teams and AI builders">
+  <meta property="og:description" content="RoleTime for Jira on Atlassian Forge, free open-source AI developer tools, and custom business websites, local SEO, AI voice assistants, and web apps.">
+  <meta property="og:url" content="https://muraliailabs.com/">
+  <meta property="og:image" content="https://muraliailabs.com/assets/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Murali AI Labs — Practical software for Jira teams and AI builders">
+  <meta name="twitter:description" content="RoleTime for Jira on Atlassian Forge, free open-source AI developer tools, and custom business websites, local SEO, AI voice assistants, and web apps.">
+  <meta name="twitter:image" content="https://muraliailabs.com/assets/og-banner.png">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo-mark.png">
+  <meta name="theme-color" content="#070b14">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Murali AI Labs",
+    "legalName": "Piridi Murali Manohar Kumar",
+    "url": "https://muraliailabs.com/",
+    "logo": "https://muraliailabs.com/assets/logo-mark.png",
+    "email": "support@muraliailabs.com",
+    "description": "Independent software developer building RoleTime for Jira on Atlassian Forge, free open-source tools for AI developers, and custom websites, local SEO setups, AI voice assistants, and web apps for businesses.",
+    "sameAs": [
+      "https://github.com/manoharpiridi-stack"
+    ]
+  }
+  </script>
 </head>
 <body>
-<header><div class="wrap">
-<img src="favicon.svg" alt="">
-<a class="brand" href="/">Murali AI Labs</a>
-<nav><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</div></header>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<main>
-<div class="wrap hero">
-<h1>Practical software for teams and AI builders</h1>
-<p>Murali AI Labs makes focused tools that each do one job well: a Jira app for planning work by role, and free, open-source tools for developers who build with large language models.</p>
-</div>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="./" aria-label="Murali AI Labs Home">
+        <img class="brand-logo" src="assets/logo.svg" alt="Murali AI Labs logo" width="36" height="36">
+        <span>Murali AI Labs</span>
+      </a>
 
-<section id="products"><div class="wrap">
-<h2>Products</h2>
-<div class="cards">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#roletime">RoleTime for Jira</a>
+        <a href="#trust">Security</a>
+        <a href="#tools">AI Tools</a>
+        <a href="#custom">Custom Work</a>
+        <a href="#contact">Support</a>
+      </nav>
 
-<div class="card">
-<span class="badge">Coming soon to the Atlassian Marketplace</span>
-<h3>RoleTime for Jira</h3>
-<p>Give every role on an issue its own person, estimate and logged time, and see each role's workload by sprint. Moving from Tracking &amp; Estimation for Jira? RoleTime imports its data in one click. Role data stays in your own Jira, and nothing is sent outside Atlassian.</p>
-<div class="links"><a href="/roletime/">User guide</a><a href="/roletime/privacy.html">Privacy policy</a></div>
-</div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
 
-<div class="card">
-<span class="badge free">Free, open source (MIT)</span>
-<h3>LLM Token Guard</h3>
-<p>A zero-dependency circuit breaker for LLM API spend: a US-dollar budget cap and agent loop detection, in Python and TypeScript.</p>
-<div class="links"><a href="https://github.com/manoharpiridi-stack/llm-token-guard">Get it on GitHub</a></div>
-</div>
+        <a class="btn btn-primary btn-sm header-cta" href="/roletime/">RoleTime Guide</a>
 
-<div class="card">
-<span class="badge free">Free</span>
-<h3>LLM Cost Calculator</h3>
-<p>Estimate and compare LLM API costs across OpenAI, Anthropic Claude and Google Gemini models, so you can plan your AI budget before you build. No sign-up needed.</p>
-<div class="links"><a href="/llm-cost-calculator/">Open the calculator</a></div>
-</div>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
 
-</div>
-</div></section>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <nav>
+        <a href="#roletime">RoleTime for Jira</a>
+        <a href="#trust">Security &amp; Privacy</a>
+        <a href="#tools">Free AI Tools</a>
+        <a href="#custom">Custom Business Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Support</a>
+        <a class="btn btn-primary" href="/roletime/">RoleTime User Guide</a>
+      </nav>
+    </div>
+  </header>
 
-<section id="about" class="about"><div class="wrap">
-<h2>About</h2>
-<p>Murali AI Labs is run by <strong>Piridi Murali Manohar Kumar</strong>, an independent software developer. Apps sold through the Atlassian Marketplace are listed under that name.</p>
-</div></section>
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+      </div>
 
-<section id="contact" class="contact"><div class="wrap">
-<h2>Contact</h2>
-<p>Support and general questions: <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>. We aim to reply within one business day (Monday to Friday, 10:00 to 18:00, GMT+5:30).</p>
-<p>To report a security issue, email the same address with "Security" in the subject line.</p>
-</div></section>
-</main>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Independent Software &amp; AI Lab
+          </span>
+          <h1>
+            Focused software built with <span class="hero-highlight">precision and clarity.</span>
+          </h1>
+          <p class="hero-lead">
+            Murali AI Labs builds privacy-first software — led by <strong>RoleTime for Jira</strong> on Atlassian Forge and open-source tools for AI developers — alongside custom websites, local SEO, AI voice assistants, and focused web apps for businesses.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#roletime">
+              Explore RoleTime for Jira
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="#custom">Custom Websites &amp; AI</a>
+          </div>
+          <div class="hero-facts">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Runs inside Atlassian Forge
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Zero external servers
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              No cookies or tracking
+            </span>
+          </div>
+        </div>
 
-<footer><div class="wrap">© 2026 Piridi Murali Manohar Kumar (Murali AI Labs).<br>Atlassian and Jira are trademarks of Atlassian. Other product names belong to their owners.<br>This website uses no cookies or analytics. It is hosted on GitHub Pages; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</div></footer>
+        <!-- Museum-Grade Floating RoleTime Interactive Showcase -->
+        <aside class="preview-shell" aria-label="RoleTime for Jira interactive screenshots">
+          <div class="preview-frame">
+            <div class="preview-topbar">
+              <div class="preview-app-id">
+                <img class="preview-app-icon" src="assets/roletime/logo.png" alt="RoleTime for Jira app icon" width="38" height="38">
+                <div>
+                  <div class="preview-app-name">RoleTime for Jira</div>
+                  <div class="preview-app-meta">Atlassian Forge · Jira Cloud</div>
+                </div>
+              </div>
+              <span class="forge-pill">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Zero Data Egress
+              </span>
+            </div>
+
+            <div class="preview-tabs" role="tablist" aria-label="RoleTime feature views">
+              <button
+                class="preview-tab active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-src="assets/roletime/roles.png"
+                data-alt="RoleTime panel showing separate people, original estimates and remaining time for Designers and Developers"
+                data-caption="Assign a person, original estimate and remaining time to each role."
+              >Roles &amp; Estimates</button>
+              <button
+                class="preview-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/roletime/log-time.png"
+                data-alt="RoleTime Log time panel recording a role-tagged Jira worklog"
+                data-caption="Log work by role as standard Jira worklogs and auto-update remaining hours."
+              >Log Time</button>
+              <button
+                class="preview-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/roletime/report.png"
+                data-alt="RoleTime sprint workload report grouped by role and person"
+                data-caption="See original, logged and remaining workload per sprint by role and person."
+              >Sprint Report</button>
+              <button
+                class="preview-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/roletime/import.png"
+                data-alt="RoleTime one-click import screen migrating Tracking and Estimation for Jira data"
+                data-caption="Import people, estimates and worklogs from Tracking &amp; Estimation in one click."
+              >1-Click Import</button>
+            </div>
+
+            <div id="preview-stage" class="preview-stage" role="button" tabindex="0" aria-label="Inspect screenshot full size">
+              <img
+                id="roletime-preview-img"
+                class="preview-img"
+                src="assets/roletime/roles.png"
+                alt="RoleTime panel showing separate people, original estimates and remaining time for Designers and Developers"
+                width="1840"
+                height="900"
+              >
+              <span class="zoom-hint" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                Expand
+              </span>
+            </div>
+
+            <div class="preview-progress" aria-hidden="true">
+              <div id="preview-progress-bar" class="preview-progress-bar"></div>
+            </div>
+
+            <div class="preview-caption">
+              <span id="roletime-preview-caption">Assign a person, original estimate and remaining time to each role.</span>
+              <a href="/roletime/">User guide →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-strip" aria-label="Core engineering standards">
+      <div class="wrap trust-items">
+        <span class="trust-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          100% Atlassian Forge
+        </span>
+        <span class="trust-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Data Stays in Your Jira
+        </span>
+        <span class="trust-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Free for Up to 10 Users
+        </span>
+        <span class="trust-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          1-Business-Day Support SLA
+        </span>
+      </div>
+    </div>
+
+    <!-- Flagship Product: RoleTime for Jira (Asymmetric Editorial Bento) -->
+    <section id="roletime" class="section">
+      <div class="wrap">
+        <div class="roletime-top reveal">
+          <div class="section-head">
+            <span class="eyebrow">Flagship Product</span>
+            <h2>RoleTime for Jira</h2>
+            <p>Give every role on a Jira issue — such as Developers, Testers, and Designers — its own person, original estimate, remaining estimate, and logged time.</p>
+          </div>
+          <span class="status-pill">Coming soon to the Atlassian Marketplace</span>
+        </div>
+
+        <div class="bento-grid">
+          <article class="feature-card glow-card bento-span-7 reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>A person and an estimate for every role</h3>
+            <p>Each space picks its own Jira roles. On every issue, each role gets its own assignee, original estimate, and remaining estimate in Jira time format (<code>2h 30m</code>, <code>1d</code>). Saving sets the issue's own estimate to the sum of all roles.</p>
+            <div class="ui-snippet role-bars" aria-hidden="true">
+              <div class="role-bar-row"><span>Designers</span><div class="role-track"><div class="role-fill blue"></div></div><span>9h / 12h</span></div>
+              <div class="role-bar-row"><span>Developers</span><div class="role-track"><div class="role-fill emerald"></div></div><span>4h / 20h</span></div>
+              <div class="role-bar-row"><span>Testers</span><div class="role-track"><div class="role-fill gold"></div></div><span>1h / 6h</span></div>
+            </div>
+          </article>
+
+          <article class="feature-card glow-card bento-span-5 reveal reveal-delay-1">
+            <div class="feature-icon emerald" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Log work as real Jira worklogs</h3>
+            <p>Logging time records a native Jira worklog tagged with the role and lowers that role's remaining time automatically. Optionally connect Jira's own Log work button.</p>
+            <div class="ui-snippet worklog-chip-row" aria-hidden="true">
+              <span class="worklog-pill">● Developers · +2h logged</span>
+              <span>Remaining: 16h</span>
+            </div>
+          </article>
+
+          <article class="feature-card glow-card bento-span-5 reveal">
+            <div class="feature-icon gold" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Sprint reports, JQL &amp; workflow rules</h3>
+            <p>Inspect sprint workload by role and person with CSV export, run native JQL queries, and gate transitions until every role has an estimate or assignee.</p>
+            <div class="ui-snippet jql-snippet" aria-hidden="true">
+              <span class="jql-key">roleAssignee</span> <span class="jql-op">=</span> <span class="jql-fn">currentUser()</span><br>
+              <span class="jql-op">AND</span> <span class="jql-key">roleRemainingTotal</span> <span class="jql-op">&gt;</span> 0
+            </div>
+          </article>
+
+          <article class="feature-card glow-card migration-card bento-span-7 reveal reveal-delay-1">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </div>
+            <h3>Move from Tracking &amp; Estimation in one click</h3>
+            <p>Atlassian ends support for Connect apps on <strong>31 January 2027</strong>. RoleTime copies each issue's people, original and remaining estimates, and logged time from <em>Tracking &amp; Estimation for Jira</em>, and tags old worklogs so nothing depends on the old app. Existing records stay untouched and re-running is safe.</p>
+            <div class="ui-snippet migration-flow" aria-hidden="true">
+              <span class="flow-node">Tracking &amp; Estimation</span>
+              <span class="flow-arrow">→ 1-Click Import →</span>
+              <span class="flow-node dest">RoleTime (Forge)</span>
+            </div>
+            <div class="feature-meta">RoleTime is not affiliated with Adweb Software.</div>
+          </article>
+        </div>
+
+        <!-- Pricing & Docs Strip -->
+        <div class="pricing-strip reveal">
+          <div class="pricing-copy">
+            <div class="pricing-label">Simple Marketplace Pricing</div>
+            <div class="pricing-headline">Free for up to 10 users · US$0.97 / user / month after that</div>
+            <p class="pricing-sub">Billed directly through Atlassian Marketplace. Read-only fallback if a subscription pauses — your role data is never deleted.</p>
+          </div>
+          <div class="pricing-actions">
+            <a class="btn btn-primary" href="/roletime/">Read User Guide →</a>
+            <a class="btn btn-dark-secondary" href="/roletime/privacy.html">Privacy Policy</a>
+            <a class="btn btn-dark-secondary" href="mailto:support@muraliailabs.com?subject=RoleTime%20Migration%20Question">Migration Help</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Obsidian Security & Data Architecture Band -->
+    <section id="trust" class="section-obsidian">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Security &amp; Data Architecture</span>
+          <h2>Built for teams whose security review actually checks</h2>
+          <p>RoleTime keeps every piece of issue and worklog data inside Atlassian's trust boundary — with zero third-party backend servers.</p>
+        </div>
+
+        <!-- Visual Data Boundary Diagram -->
+        <div class="boundary-diagram reveal" aria-label="RoleTime data residency boundary">
+          <div class="boundary-zone">
+            <div class="boundary-zone-title">Inside Your Atlassian Cloud Boundary</div>
+            <div class="boundary-nodes">
+              <span class="boundary-chip">Your Jira Issues &amp; Worklogs</span>
+              <span class="boundary-chip">Atlassian Forge Runtime</span>
+              <span class="boundary-chip">Forge App Storage</span>
+            </div>
+          </div>
+          <div class="boundary-wall" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            ZERO EGRESS
+          </div>
+          <div class="boundary-outside">
+            <strong>External Vendor Servers: None</strong>
+            No Jira data leaves Atlassian. Murali AI Labs cannot inspect your site data unless you email it in a support request.
+          </div>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card glow-card reveal">
+            <span class="trust-tag">ZERO EXTERNAL SERVERS</span>
+            <h3>Runs entirely on Atlassian Forge</h3>
+            <p>We operate no external servers for RoleTime, and the app sends no data outside Atlassian. Your security review stays fast and predictable.</p>
+          </div>
+
+          <div class="trust-card glow-card reveal reveal-delay-1">
+            <span class="trust-tag">STORED IN YOUR SITE</span>
+            <h3>Your data stays in your Jira</h3>
+            <p>Role assignments, estimates, and worklog tags are saved directly inside your own Jira site as native issue and worklog properties, obeying your existing Jira project permissions.</p>
+          </div>
+
+          <div class="trust-card glow-card reveal reveal-delay-2">
+            <span class="trust-tag">PRIVACY BY DEFAULT</span>
+            <h3>No tracking &amp; clean lifecycle</h3>
+            <p>No cookies, analytics, or personal names stored — only Atlassian account IDs, checked weekly against Atlassian's closed-account API. Uninstalling leaves your issue data intact in Jira.</p>
+          </div>
+        </div>
+
+        <p class="trust-foot reveal">
+          Need the full technical breakdown for InfoSec? Read the <a href="/roletime/privacy.html">RoleTime Privacy Policy</a> or the <a href="/roletime/#9-your-data">permissions &amp; data section of the User Guide</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Free Open-Source Tools for AI Builders -->
+    <section id="tools" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Free Developer Tools</span>
+          <h2>Open-source utilities for AI builders</h2>
+          <p>Lightweight, zero-bloat tools engineered for developers managing large language model API budgets and runtime guardrails.</p>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card glow-card reveal">
+            <span class="tool-badge">Free · Open source (MIT)</span>
+            <h3>LLM Token Guard</h3>
+            <p>A zero-dependency circuit breaker for LLM API spend: enforce hard US-dollar budget caps and catch runaway agent loops before they burn through your API balance.</p>
+            <ul class="tool-tags">
+              <li>Python</li>
+              <li>TypeScript</li>
+              <li>Zero Dependencies</li>
+              <li>MIT License</li>
+            </ul>
+            <div class="tool-links">
+              <a href="https://github.com/manoharpiridi-stack/llm-token-guard" target="_blank" rel="noopener noreferrer">Get it on GitHub →</a>
+            </div>
+          </article>
+
+          <article class="tool-card glow-card reveal reveal-delay-1">
+            <span class="tool-badge">Free Web Tool · No Sign-Up</span>
+            <h3>LLM Cost Calculator</h3>
+            <p>Estimate and compare LLM API costs across OpenAI, Anthropic Claude, and Google Gemini models so you can plan your AI budget clearly before you build.</p>
+            <ul class="tool-tags">
+              <li>OpenAI</li>
+              <li>Anthropic Claude</li>
+              <li>Google Gemini</li>
+              <li>Browser-Only</li>
+            </ul>
+            <div class="tool-links">
+              <a href="/llm-cost-calculator/">Open the calculator →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Business Websites, SEO & Focused Apps -->
+    <section id="custom" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Custom Business Work</span>
+          <h2>Websites, SEO, AI voice assistants &amp; focused apps</h2>
+          <p>Alongside our own software products, we take on select builds for businesses and founders — crafted with modern AI workflows, clean hand-tuned code, and full ownership.</p>
+        </div>
+
+        <div class="custom-grid">
+          <article class="custom-card glow-card reveal">
+            <div class="mini-wireframe" aria-hidden="true">
+              <div class="wf-dots"><span></span><span></span><span></span></div>
+              <div class="wf-browser-body">
+                <div class="wf-lines">
+                  <div class="wf-bar accent"></div>
+                  <div class="wf-bar"></div>
+                  <div class="wf-bar short"></div>
+                </div>
+                <div class="wf-card-mock"></div>
+              </div>
+            </div>
+            <h3>Business Websites &amp; Launch Pages</h3>
+            <p>Fast, responsive company websites and product launch pages designed to look unmistakably sharp on desktop and mobile — without bloated monthly agency retainers.</p>
+            <div class="custom-card-link">
+              <a href="mailto:support@muraliailabs.com?subject=Custom%20Website%20Inquiry&body=Hi%20Murali%20AI%20Labs%2C%0A%0AI%20would%20like%20to%20discuss%20a%20business%20website%20or%20landing%20page.%0A%0ABusiness%20name%3A%20%0AGoal%20%2F%20notes%3A%20">Inquire about a website →</a>
+            </div>
+          </article>
+
+          <article class="custom-card glow-card reveal reveal-delay-1">
+            <div class="mini-wireframe" aria-hidden="true">
+              <div class="wf-seo-row">
+                <span>Google Business Profile</span>
+                <span class="wf-seo-badge">Verified</span>
+              </div>
+              <div class="wf-seo-row">
+                <span>Sitemap · Schema · SEO</span>
+                <span class="wf-seo-badge">Indexed</span>
+              </div>
+            </div>
+            <h3>Business Profiles &amp; Local SEO</h3>
+            <p>Google Business Profile setup and optimization, structured data, and clean technical SEO so customers searching for your services actually find your business.</p>
+            <div class="custom-card-link">
+              <a href="mailto:support@muraliailabs.com?subject=Business%20Profile%20%26%20SEO%20Inquiry&body=Hi%20Murali%20AI%20Labs%2C%0A%0AI%20would%20like%20help%20setting%20up%20my%20business%20profile%20and%20local%20SEO.%0A%0ABusiness%20name%20%26%20city%3A%20%0AWebsite%20(if%20any)%3A%20">Ask about SEO setup →</a>
+            </div>
+          </article>
+
+          <article class="custom-card glow-card reveal">
+            <div class="mini-wireframe" aria-hidden="true">
+              <div class="wf-voice-top">
+                <span class="wf-voice-status"><span class="wf-voice-dot"></span> AI Voice Assistant</span>
+                <span class="wf-seo-badge">24/7 Live</span>
+              </div>
+              <div class="wf-wave">
+                <span style="height:22%"></span><span style="height:46%"></span><span style="height:78%"></span>
+                <span style="height:36%"></span><span style="height:92%"></span><span style="height:60%"></span>
+                <span style="height:40%"></span><span style="height:100%"></span><span style="height:72%"></span>
+                <span style="height:32%"></span><span style="height:86%"></span><span style="height:54%"></span>
+                <span style="height:96%"></span><span style="height:64%"></span><span style="height:42%"></span>
+                <span style="height:80%"></span><span style="height:48%"></span><span style="height:28%"></span>
+              </div>
+            </div>
+            <h3>AI Voice Assistants</h3>
+            <p>Natural-sounding phone and web voice assistants that answer incoming calls around the clock, handle common customer questions, capture lead details, and book appointments so you never miss a customer.</p>
+            <div class="custom-card-link">
+              <a href="mailto:support@muraliailabs.com?subject=AI%20Voice%20Assistant%20Inquiry&body=Hi%20Murali%20AI%20Labs%2C%0A%0AI%20would%20like%20to%20discuss%20an%20AI%20voice%20assistant%20for%20my%20business.%0A%0ABusiness%20type%3A%20%0ACalls%20%2F%20tasks%20to%20handle%3A%20">Ask about a voice assistant →</a>
+            </div>
+          </article>
+
+          <article class="custom-card glow-card reveal reveal-delay-1">
+            <div class="mini-wireframe" aria-hidden="true">
+              <div class="wf-dots"><span></span><span></span><span></span></div>
+              <div class="wf-nodes">
+                <span class="wf-node-box">Input</span>
+                <span>→</span>
+                <span class="wf-node-box ai">AI Engine</span>
+                <span>→</span>
+                <span class="wf-node-box">Result</span>
+              </div>
+            </div>
+            <h3>Custom Web Apps &amp; AI Tools</h3>
+            <p>Focused internal utilities, interactive web calculators, workflow automations, and lightweight AI-assisted business apps built for one clear operational job.</p>
+            <div class="custom-card-link">
+              <a href="mailto:support@muraliailabs.com?subject=Custom%20App%20%2F%20AI%20Tool%20Inquiry&body=Hi%20Murali%20AI%20Labs%2C%0A%0AI%20would%20like%20to%20build%20a%20custom%20web%20app%20or%20AI%20tool.%0A%0AWhat%20problem%20it%20solves%3A%20%0ATimeline%3A%20">Discuss a custom app →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Verifiable Live Craft Proof -->
+        <div class="craft-proof reveal">
+          <div class="craft-proof-text">
+            <strong>Built to the standard you're looking at right now:</strong> every client site ships with clean custom code, light &amp; dark mode polish, structured SEO metadata, clear fixed scope, and 100% ownership of your domain and files.
+          </div>
+          <div class="craft-pills">
+            <span class="craft-pill">Zero Bloated Templates</span>
+            <span class="craft-pill">SEO &amp; Schema Ready</span>
+            <span class="craft-pill">100% File Ownership</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Vendor Transparency -->
+    <section id="about" class="section">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow">About Murali AI Labs</span>
+          <h2 style="font-size: clamp(28px, 3.4vw, 39px); font-weight: 800; margin: 14px 0 16px;">Small, focused, and accountable</h2>
+          <p>
+            Murali AI Labs builds single-purpose software tools and clean web experiences without bloated dashboards, third-party ad trackers, or hidden data collection. Every product is designed to solve one concrete problem cleanly.
+          </p>
+          <div class="vendor-box">
+            <strong>Vendor &amp; Marketplace Information:</strong> Murali AI Labs is run by <strong>Piridi Murali Manohar Kumar</strong>, an independent software developer. Apps sold through the Atlassian Marketplace are listed under that name.
+          </div>
+        </div>
+
+        <div class="principles-stack reveal reveal-delay-1">
+          <div class="principle-item glow-card">
+            <h3>Built to Stay Fast &amp; Simple</h3>
+            <p>Whether it's a Jira Forge app or a company website, we cut unnecessary weight so the software feels instant and effortless to use.</p>
+          </div>
+          <div class="principle-item glow-card">
+            <h3>Privacy by Architecture</h3>
+            <p>We avoid holding copies of customer data whenever the platform lets your data stay inside your own environment.</p>
+          </div>
+          <div class="principle-item glow-card">
+            <h3>Direct Support</h3>
+            <p>Messages go directly to the product owner — clear answers within one business day, without automated ticket loops.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Inquiries -->
+    <section id="contact" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Support &amp; Inquiries</span>
+          <h2>Get in touch</h2>
+          <p>Questions about RoleTime for Jira, migrating from Tracking &amp; Estimation, our open-source tools, or a custom website, AI voice assistant, or app? Write directly to us.</p>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card glow-card reveal">
+            <h3>Product Support &amp; Custom Projects</h3>
+            <p>We aim to reply within <strong>one business day</strong> (Monday to Friday, 10:00 to 18:00, GMT+5:30).</p>
+            <div class="email-box">
+              <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>
+              <button id="copy-email-btn" class="copy-mini-btn" type="button">Copy Email</button>
+            </div>
+            <div class="support-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:support@muraliailabs.com?subject=RoleTime%20Support">Product Support →</a>
+              <a class="btn btn-secondary btn-sm" href="mailto:support@muraliailabs.com?subject=Custom%20Business%20Project%20Inquiry">Custom Project Inquiry</a>
+            </div>
+          </div>
+
+          <div class="support-card glow-card reveal reveal-delay-1">
+            <h3>Security &amp; Privacy</h3>
+            <p>To report a security issue, email <strong>support@muraliailabs.com</strong> with <code>"Security"</code> in the subject line. Privacy inquiries are answered within 30 days as stated in the RoleTime Privacy Policy.</p>
+            <div class="support-actions">
+              <a class="btn btn-secondary btn-sm" href="mailto:support@muraliailabs.com?subject=Security">Report a Security Issue</a>
+              <a class="btn btn-secondary btn-sm" href="/roletime/privacy.html">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Screenshot Lightbox -->
+  <div id="screenshot-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lightbox-title">RoleTime for Jira</span>
+        <button id="lightbox-close" class="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <img id="lightbox-img" class="lightbox-img" src="assets/roletime/roles.png" alt="Expanded RoleTime screenshot">
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand-link" href="./">
+            <img class="brand-logo" src="assets/logo.svg" alt="" width="34" height="34">
+            <span>Murali AI Labs</span>
+          </a>
+          <p>Focused software for Jira teams and AI builders: RoleTime for Jira on Atlassian Forge, open-source LLM utilities, and custom business websites, AI voice assistants &amp; apps.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>RoleTime for Jira</h4>
+          <ul>
+            <li><a href="#roletime">Overview &amp; Pricing</a></li>
+            <li><a href="/roletime/">User Guide</a></li>
+            <li><a href="/roletime/privacy.html">Privacy Policy</a></li>
+            <li><a href="#trust">Security Architecture</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Developer Tools</h4>
+          <ul>
+            <li><a href="https://github.com/manoharpiridi-stack/llm-token-guard" target="_blank" rel="noopener noreferrer">LLM Token Guard (GitHub)</a></li>
+            <li><a href="/llm-cost-calculator/">LLM Cost Calculator</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#custom">Custom Business Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Support</a></li>
+            <li><a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a></li>
+            <li><a href="https://github.com/manoharpiridi-stack" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Piridi Murali Manohar Kumar (Murali AI Labs).</p>
+        <p>Atlassian and Jira are trademarks of Atlassian. RoleTime is not affiliated with Atlassian or with Adweb Software. Other product names belong to their owners.</p>
+        <p>This website uses no cookies or analytics. It is hosted on GitHub Pages; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
