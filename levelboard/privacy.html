@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levelboard Privacy Policy</title>
+<meta name="description" content="What information Levelboard for Jira handles, where it is kept, and who can see it.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#ffffff;--fg:#172b4d;--muted:#44546f;--line:#dcdfe4;--accent:#0c66e4;--code:#f1f2f4}
+@media (prefers-color-scheme: dark){:root{--bg:#1d2125;--fg:#dee4ea;--muted:#9fadbc;--line:#38414a;--accent:#579dff;--code:#2c333a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:9px}
+header .brand{font-weight:700;font-size:19px}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
+main{padding-top:28px;padding-bottom:56px}
+h1{font-size:32px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-word}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+li{margin:4px 0}
+.notice{background:var(--code);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-top:18px;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt=""><span class="brand">Levelboard for Jira</span>
+<nav><a href="index.html">User guide</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main class="wrap">
+<h1 id="levelboard-for-jira-privacy-policy">Levelboard for Jira: Privacy Policy</h1>
+<p><strong>Effective date:</strong> 6 December 2026</p>
+<p>This policy explains what information the Levelboard for Jira app ("Levelboard") handles when it is installed on an Atlassian Jira Cloud site, where that information is kept, and who can see it. Levelboard is provided by Piridi Murali Manohar Kumar ("we").</p>
+<h2 id="the-short-version">The short version</h2>
+<ul><li>Levelboard runs entirely on Atlassian's own cloud platform (Atlassian Forge). We have no servers of our own, and Levelboard sends no data outside Atlassian.</li><li>What Levelboard saves, mainly points entries and award notes, is kept in Atlassian's Forge storage for your site, inside Atlassian's cloud.</li><li>About people, Levelboard saves only Atlassian account IDs, not names or email addresses.</li><li>We do not use cookies, analytics or tracking, and we do not sell or share data.</li><li>We cannot see your data. We see it only if you send it to us yourself, for example in a support request.</li></ul>
+<h2 id="what-levelboard-saves-and-where">What Levelboard saves, and where</h2>
+<p>Everything below is kept in Atlassian's Forge storage for your site. Each installation's storage is separate, and other sites can't read it (<a href="https://developer.atlassian.com/platform/forge/storage-reference/">Atlassian: Forge storage</a>).</p>
+<div class="table"><table><thead><tr><th>Information</th><th>Why</th></tr></thead><tbody>
+<tr><td><strong>Points entries.</strong> Each entry holds: the account ID of the person who earned or lost the points; the points; the reason (for example "issue resolved", "comment added" or "award"); the time; and, where relevant, the Jira issue ID, bonus-rule ID or award type</td><td>To build leaderboards, levels, badges and each person's <strong>My points</strong> page</td></tr>
+<tr><td><strong>Daily counters:</strong> a person's account ID, the day, the activity points they earned that day, and how many awards they gave that day</td><td>To apply the daily cap and the daily limit on giving awards</td></tr>
+<tr><td><strong>Award details:</strong> the account ID of the person who gave the award, and the note they wrote (up to 200 characters)</td><td>To show awards received, and to apply the daily limit on giving awards</td></tr>
+<tr><td><strong>Points given or removed by hand:</strong> the account ID of the admin who did it, and their note (up to 200 characters)</td><td>To show why a person's points changed</td></tr>
+<tr><td><strong>Settings:</strong> points values, bonus rules (name, Jira search, points), award types, levels, chosen projects, chosen Jira groups (by ID), and the account IDs of people an admin has excluded</td><td>To run the app the way your admins chose</td></tr>
+<tr><td><strong>Opt-out choices:</strong> the account IDs of people who opted out</td><td>To stop giving them points</td></tr>
+<tr><td><strong>Job progress:</strong> for Start with history: the chosen projects, the start date, counts and status. For the weekly account report (see "Closed accounts"): dates, counts, the last account ID reported, and any closed accounts still waiting to be erased</td><td>To resume background work where it stopped, and show its progress</td></tr></tbody></table></div>
+<p><strong>About notes.</strong> Award and admin notes are free text written by people on your site. Please don't put sensitive personal information in them.</p>
+<h2 id="closed-accounts">Closed accounts</h2>
+<p>Atlassian requires apps that store account IDs to report them (<a href="https://developer.atlassian.com/platform/forge/user-privacy-guidelines/">Atlassian: user privacy guidelines</a>). Once a week, Levelboard sends Atlassian the account IDs it has stored, using Atlassian's personal data reporting service. If Atlassian says an account has been closed, Levelboard:</p>
+<ul><li><strong>deletes</strong> that person's points entries, including the awards they received and those awards' notes, and their daily counter</li><li><strong>removes</strong> them from the opt-out list and from the exclusion list in settings</li><li><strong>anonymises</strong> the awards they gave, and any points they gave or removed as an administrator: the points stay with the people who received them, but the giver's account ID and the note are deleted</li></ul>
+<p>If an erasure fails, Levelboard tries again within the hour, and keeps trying until it succeeds.</p>
+<h2 id="what-levelboard-reads-but-does-not-save">What Levelboard reads but does not save</h2>
+<p>To work, Levelboard reads data from your Jira site when Jira reports activity, or when someone uses the app:</p>
+<ul><li>issues: their project, status, creation time, assignee and creator</li><li>comments and worklogs: who wrote them and when. The text of comments is not saved.</li><li>the results of the Jira searches (JQL) in your bonus rules, and the searches Start with history runs over past work</li><li>people's group memberships and account types, to apply your settings and skip bots and customer accounts</li><li>people's display names and pictures, which Jira shows on the app's pages</li></ul>
+<p>It uses this data only to give points and to show the app's pages. It does not keep copies. To keep team leaderboards fast, the list of a team's members is held in the app's memory for up to 5 minutes; it is never saved.</p>
+<h2 id="who-can-see-the-information">Who can see the information</h2>
+<ul><li><strong>Leaderboards:</strong> anyone on your site who can open Levelboard sees the names, points and ranks of the people who take part. People who opted out, or whom an administrator excluded, don't appear on any leaderboard, including team leaderboards.</li><li><strong>My points:</strong> each person sees only their own page: their totals, level, badges, recent point changes and the awards they received, with their notes.</li><li><strong>Notes:</strong> an award's note is shown only to the person who received it, on their My points page. A note from an administrator who gave or removed points is shown only to the person whose points changed. No page in Levelboard shows notes to anyone else, Jira administrators included.</li><li><strong>Settings and admin tools:</strong> only Jira administrators can open them.</li></ul>
+<h2 id="logs">Logs</h2>
+<p>Atlassian's Forge platform keeps technical logs of the app's activity. Levelboard's own log messages contain technical details only, such as issue and bonus-rule IDs, counts and error messages. They don't contain award notes, people's names or account IDs. We use them only to find and fix problems. Atlassian sets how long these logs are kept.</p>
+<h2 id="when-you-stop-using-levelboard">When you stop using Levelboard</h2>
+<ul><li><strong>If the subscription ends,</strong> Levelboard becomes read-only and stops giving points. Nothing is deleted.</li><li><strong>If you uninstall Levelboard,</strong> Atlassian keeps the app's Forge storage for 28 days and then deletes it (<a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Atlassian: hosted storage data lifecycle</a>). A reinstall starts with empty storage. If you reinstalled by mistake, contact us within 21 days of uninstalling: with your consent, we can ask Atlassian to reconnect your earlier data.</li><li><strong>Reset everything,</strong> on the settings page, lets your Jira administrators delete all points and awards at any time. Settings and people's opt-out choices are kept. A reset can't be undone.</li></ul>
+<h2 id="your-rights">Your rights</h2>
+<p>Your Jira site administrator controls Levelboard on your site and can reset or remove its data. Because we don't hold copies, requests to access or delete data are usually handled by your administrator, for example with <strong>Reset everything</strong> or by uninstalling. For any privacy question or request, write to <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>. We will answer within 30 days.</p>
+<h2 id="changes-to-this-policy">Changes to this policy</h2>
+<p>If Levelboard starts handling information differently, we will update this page and its effective date before the change takes effect.</p>
+<h2 id="contact">Contact</h2>
+<p>Piridi Murali Manohar Kumar, <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a></p>
+</main>
+<footer><div class="wrap">Levelboard for Jira is made by Piridi Murali Manohar Kumar (<a href="https://muraliailabs.com/">Murali AI Labs</a>). Contact: <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>.<br>Jira is a trademark of Atlassian. Levelboard is not affiliated with Atlassian, or with Caelor, the maker of Trophies.</div></footer>
+</body>
+</html>

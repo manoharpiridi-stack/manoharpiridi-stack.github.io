@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levelboard User Guide</title>
+<meta name="description" content="How to set up and use Levelboard for Jira: points for Jira work, peer awards, levels, badges and leaderboards.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#ffffff;--fg:#172b4d;--muted:#44546f;--line:#dcdfe4;--accent:#0c66e4;--code:#f1f2f4}
+@media (prefers-color-scheme: dark){:root{--bg:#1d2125;--fg:#dee4ea;--muted:#9fadbc;--line:#38414a;--accent:#579dff;--code:#2c333a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:9px}
+header .brand{font-weight:700;font-size:19px}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
+main{padding-top:28px;padding-bottom:56px}
+h1{font-size:32px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-word}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+li{margin:4px 0}
+.notice{background:var(--code);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-top:18px;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt=""><span class="brand">Levelboard for Jira</span>
+<nav><a href="index.html">User guide</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main class="wrap">
+<h1 id="levelboard-for-jira-user-guide">Levelboard for Jira: User Guide</h1>
+<p class="notice">Levelboard is coming soon to the Atlassian Marketplace.</p>
+<p>Levelboard turns everyday Jira work into points. People earn points for resolving issues, creating them, commenting and logging work, and they can thank each other with awards. Levels, badges and leaderboards show progress, by person and by team.</p>
+<h2 id="1-set-up-jira-admins-about-10-minutes">1. Set up (Jira admins, about 10 minutes)</h2>
+<ol><li>Open the settings page. In Jira's sidebar, under <strong>Apps</strong>, find <strong>Levelboard</strong>, click <strong>⋯ (More actions)</strong> and choose <strong>App settings</strong>. You can also open it from <strong>Atlassian Administration → Apps → Sites →</strong> (your site) <strong>→ Connected apps</strong>: click <strong>⋯</strong> next to Levelboard and choose <strong>Configure</strong>. Either way, the page opens in a new browser tab.</li><li>Go through the tabs, left to right:<ul><li><strong>General:</strong> the name for points (for example "points", "XP" or "stars"), your time zone, the day weeks start (Monday or Sunday), and which period the leaderboard opens on.</li><li><strong>Earning</strong> (section 2) and <strong>Bonus rules</strong> (section 3).</li><li><strong>Awards</strong> (section 4) and <strong>Levels</strong> (section 5).</li><li><strong>People &amp; teams:</strong> who takes part (section 2) and teams (section 6).</li><li><strong>History</strong> (section 9) and <strong>Danger zone</strong> (section 8).</li></ul></li><li>Click <strong>Save settings</strong>. It saves the changes on every tab at once. If something needs fixing, nothing is saved, and the tabs to check are named.</li><li>Optional: run <strong>Start with history</strong> (section 9), so leaderboards show your team's past work from day one.</li></ol>
+<p>Settings changes apply to new points only. Points already earned keep the value they had.</p>
+<p><strong>The time zone matters.</strong> Days, weeks, months, quarters and years all follow it, both for the leaderboards and for the daily limits. Set it before people start earning.</p>
+<h2 id="2-how-people-earn-points">2. How people earn points</h2>
+<div class="table"><table><thead><tr><th>Activity</th><th>Who gets the points</th><th>Default</th></tr></thead><tbody>
+<tr><td><strong>Issue resolved:</strong> the issue moves into a status in Jira's <strong>Done</strong> category (shown in green)</td><td>The assignee. If nobody is assigned, the person who moved it</td><td>10 points, on</td></tr>
+<tr><td><strong>Issue created</strong></td><td>The person who created it</td><td>2 points, on</td></tr>
+<tr><td><strong>Comment added</strong></td><td>The comment's author. Editing a comment earns nothing</td><td>1 point, on</td></tr>
+<tr><td><strong>Work logged</strong></td><td>The person who logged it, once per worklog entry</td><td>1 point, <strong>off</strong></td></tr></tbody></table></div>
+<p>Each activity has its own points and its own <strong>Earns points</strong> switch, on the <strong>Earning</strong> tab.</p>
+<ul><li><strong>Each issue scores once for being resolved.</strong> If an issue is reopened and closed again, it doesn't score a second time.</li><li><strong>Daily cap.</strong> Each person can earn at most this many activity points per day (default 100). Bonus rules count toward the cap. Awards, and points given by hand, don't. Set it to 0 for no cap. The day follows your time zone setting. On My points, the entry that reached someone's cap is marked "(daily limit reached)", so they can see why it got fewer points, or why later work that day earned nothing.</li><li><strong>Fair play.</strong> Issues resolved sooner than a set number of minutes after they were created earn nothing. The default is 0, which turns this off.</li></ul>
+<p><strong>Who takes part</strong> (on the <strong>People &amp; teams</strong> tab):</p>
+<ul><li><strong>Projects:</strong> all projects, or only the ones you choose.</li><li><strong>People:</strong> everyone, or only members of the Jira groups you choose.</li><li><strong>Exclusions:</strong> you can leave out named people.</li><li><strong>Opting out:</strong> people can opt out themselves, if you allow it (section 7).</li><li><strong>Bots and customers:</strong> app (bot) accounts and customer (portal) accounts never score.</li></ul>
+<h2 id="3-bonus-rules">3. Bonus rules</h2>
+<p>A bonus rule gives extra points when a resolved issue matches a Jira search (JQL). Each rule has a name, a JQL query, points (1 to 1,000), and an on/off switch. You can have up to 20 rules.</p>
+<div class="table"><table><thead><tr><th>Example rule</th><th>JQL</th></tr></thead><tbody>
+<tr><td>Critical bug fixed</td><td><code>type = Bug AND priority = Highest</code></td></tr>
+<tr><td>Customer-reported issue</td><td><code>labels = customer-reported</code></td></tr>
+<tr><td>Big story</td><td><code>"Story point estimate" &gt;= 8</code></td></tr></tbody></table></div>
+<ul><li>The bonus goes to the same person who gets the points for resolving the issue.</li><li>Each rule pays once per issue. One issue can match several rules and earn each bonus.</li><li>The rule is checked at the moment the issue moves into a Done status.</li><li>Bonus points count toward the daily cap.</li><li><strong>Jira checks your JQL when you save.</strong> If Jira can't use a query, for example because a field name is misspelled, nothing is saved and Jira's explanation appears under that rule. Field names differ between sites: story points, for example, can be called "Story point estimate" or "Story Points".</li><li>Removing a rule doesn't take back the points it already gave.</li></ul>
+<h2 id="4-awards">4. Awards</h2>
+<p>People thank colleagues with an award worth points.</p>
+<p><strong>To give an award:</strong></p>
+<ol><li>Open <strong>Apps → Levelboard</strong> and the <strong>Give an award</strong> tab. Or, on an issue, click <strong>⋯ (More actions)</strong> and choose <strong>Give an award</strong>; there, the issue's assignee is suggested.</li><li>Under <strong>Who do you want to thank?</strong>, choose the person. Under <strong>Award</strong>, choose the award type.</li><li>Optionally, write a <strong>note</strong> of up to 200 characters, then click <strong>Give award</strong>.</li></ol>
+<p>The form shows how many more awards you can give today.</p>
+<p><strong>Rules:</strong></p>
+<ul><li><strong>Daily limit:</strong> each person can give a set number of awards per day (default 3).</li><li><strong>Who can give:</strong> everyone, or only members of the Jira groups you choose.</li><li><strong>No self-awards:</strong> nobody can give an award to themselves.</li><li><strong>Only people who take part receive awards:</strong> awards can't be given to people who are excluded or have opted out. People who have opted out can't give awards either. Excluded people still can, so, for example, a manager left off the leaderboards can still thank the team.</li><li><strong>No cap:</strong> awards don't count toward the receiver's daily cap.</li></ul>
+<p><strong>Award types</strong> are set by admins: a name and the points for each. The defaults are:</p>
+<ul><li><strong>Thanks:</strong> 5 points</li><li><strong>Great work:</strong> 10 points</li><li><strong>Team player:</strong> 10 points</li></ul>
+<p>Only the person who receives an award sees its note, on their <strong>My points</strong> page.</p>
+<h2 id="5-levels-and-badges">5. Levels and badges</h2>
+<p><strong>Levels</strong> come from each person's all-time points. Admins can rename them and change the points needed. The defaults are:</p>
+<div class="table"><table><thead><tr><th>Level</th><th>All-time points</th></tr></thead><tbody>
+<tr><td>Rookie</td><td>0</td></tr>
+<tr><td>Contributor</td><td>100</td></tr>
+<tr><td>Pro</td><td>500</td></tr>
+<tr><td>Expert</td><td>1,500</td></tr>
+<tr><td>Legend</td><td>5,000</td></tr></tbody></table></div>
+<p><strong>Badges</strong> are built-in achievements:</p>
+<div class="table"><table><thead><tr><th>Badge</th><th>How to earn it</th></tr></thead><tbody>
+<tr><td>First win</td><td>Resolve your first issue</td></tr>
+<tr><td>Closer</td><td>Resolve 10 issues</td></tr>
+<tr><td>Finisher</td><td>Resolve 50 issues</td></tr>
+<tr><td>Centurion</td><td>Resolve 100 issues</td></tr>
+<tr><td>Appreciated</td><td>Receive your first award</td></tr>
+<tr><td>Fan favourite</td><td>Receive 10 awards</td></tr>
+<tr><td>Cheerleader</td><td>Give 10 awards</td></tr>
+<tr><td>On a roll</td><td>Be active 7 working days in a row (weekends don't break a streak)</td></tr></tbody></table></div>
+<p>Issues credited by <strong>Start with history</strong> count toward the resolving badges. In this version, admins can't add their own badges.</p>
+<h2 id="6-leaderboards-and-teams">6. Leaderboards and teams</h2>
+<p>In Jira's sidebar, open <strong>Apps → Levelboard</strong>. The <strong>People</strong> tab ranks people by points. Choose the <strong>Period</strong>: <strong>Week</strong>, <strong>Month</strong>, <strong>Quarter</strong>, <strong>Year</strong> or <strong>All time</strong>. Use <strong>Previous</strong> and <strong>Next</strong> to see earlier periods, for example last month.</p>
+<p>Periods follow your time zone and week-start settings. Admins choose which period the page opens on (default: month). Below the board, <strong>How to earn points</strong> lists your site's current rules.</p>
+<p><strong>Teams.</strong> Admins choose up to 20 Jira groups to show as teams, on the <strong>People &amp; teams</strong> tab. The <strong>Teams</strong> tab then ranks the teams against each other: a team's points are the total of its members' points for the period. Pick a team under <strong>Team board</strong> to see its own leaderboard of members. When people join or leave a group in Jira, the <strong>Teams</strong> tab shows it within about 5 minutes.</p>
+<h2 id="7-my-points-and-opting-out">7. My points and opting out</h2>
+<p><strong>My points</strong> is a tab on the Levelboard page. It follows your name for points, for example <strong>My stars</strong>. It shows you:</p>
+<ul><li>your points this week, month, quarter, year and all time</li><li>your level, and how many points you need for the next one</li><li>your badges, and your progress toward each one</li><li>your last 30 point changes, and why each happened</li><li>the awards you've received, with their notes</li></ul>
+<p><strong>Opting out.</strong> If your admins allow it, you can turn on <strong>Leave me out of Levelboard</strong> under <strong>Taking part</strong> on <strong>My points</strong>. While it's on:</p>
+<ul><li>you don't earn points</li><li>you don't appear on leaderboards</li><li>you can't give or receive awards</li><li>your past points are kept, but hidden</li></ul>
+<p>Turn it off at any time to take part again.</p>
+<h2 id="8-admin-tools">8. Admin tools</h2>
+<p>These are on the settings page's <strong>Danger zone</strong> tab:</p>
+<ul><li><strong>Give or remove points.</strong> Choose a <strong>Person</strong>, enter the <strong>Points</strong> (use a minus sign to remove points, for example -20) and write a <strong>Note</strong> of up to 200 characters, then click <strong>Save points change</strong>. The person sees the change and your note on their My points page. These points are dated when you add them, so they count in the current week and month as well as all time. The daily cap doesn't apply to them.</li><li><strong>Reset everything.</strong> This deletes every point and award for everyone, so all leaderboards start from zero. Your settings stay as they are. Type <strong>RESET</strong> in capital letters, then click <strong>Reset everything</strong>. It can't be undone.</li></ul>
+<h2 id="9-start-with-history">9. Start with history</h2>
+<p>Start with history gives points for work your team did in Jira before Levelboard was installed, so leaderboards mean something from day one. It's also how to get going when you switch from a gamification app whose points can't be copied, such as Trophies.</p>
+<ol><li>On the settings page, open the <strong>History</strong> tab.</li><li>Choose the <strong>Projects</strong> and a <strong>Since</strong> date.</li><li>Click <strong>Start with history</strong>. It runs in the background, so you can leave the page. Under <strong>Progress</strong>, the page shows the status, how many issues have been checked (out of how many, where known) and how many points entries were added. While it runs, the page updates itself; <strong>Refresh</strong> updates it at any time.</li></ol>
+<p>What to expect:</p>
+<ul><li><strong>It counts resolved and created issues,</strong> plus any bonus rules they match. Past comments and work logged aren't counted.</li><li><strong>Points for a past resolved issue go to its assignee.</strong> Issues resolved with nobody assigned earn no points for resolving, or bonus points, because Jira's records don't say who moved them to Done. Whoever created them still gets the points for creating them.</li><li><strong>It uses your current settings:</strong> the points for each activity, bonus rules, who takes part, and fair play. The daily cap doesn't apply to past work.</li><li><strong>Points are dated when the work happened.</strong> So they appear in the right past weeks and months, as well as all time and levels.</li><li><strong>Running it again is safe.</strong> Work that has already earned points, live or from an earlier run, is never counted twice. You can start with a short period and extend it later.</li><li><strong>One run at a time.</strong> A new run can't start while one is in progress, and <strong>Reset everything</strong> waits until a run has finished.</li></ul>
+<h2 id="10-subscription">10. Subscription</h2>
+<p>Without an active subscription, Levelboard turns read-only, and its pages say so:</p>
+<ul><li>leaderboards and <strong>My points</strong> can still be viewed</li><li>nobody earns new points, and awards can't be given</li><li>settings and admin tools can't be changed</li></ul>
+<p>Nothing is deleted, and everything works again once the subscription is active. Work done while the subscription was inactive earns nothing at the time. Afterwards, <strong>Start with history</strong> can give points for issues resolved and created in that period.</p>
+<h2 id="11-your-data">11. Your data</h2>
+<p>Levelboard keeps its data in Atlassian's Forge storage for your site, inside Atlassian's cloud:</p>
+<ul><li>points entries</li><li>awards and their notes</li><li>settings</li><li>each person's opt-out choice</li><li>the progress of Start with history and of the weekly account report</li></ul>
+<p>Levelboard sends nothing outside Atlassian.</p>
+<p><strong>People.</strong> Levelboard stores Atlassian account IDs, not names or email addresses; Jira shows the matching names. As Atlassian requires, Levelboard reports the stored account IDs to Atlassian once a week. If Atlassian says an account has been closed, Levelboard erases that person's data.</p>
+<p><strong>If you uninstall Levelboard,</strong> Atlassian keeps its storage for 28 days and then deletes it. Reinstalling starts with empty storage. If you reinstalled by mistake, contact us within 21 days of uninstalling: with your consent, we can ask Atlassian to reconnect your earlier data (<a href="https://developer.atlassian.com/platform/forge/storage-reference/">Atlassian: Forge storage</a>). See the <a href="privacy.html">privacy policy</a>.</p>
+<p><strong>Why Levelboard asks for each Jira permission:</strong></p>
+<ul><li><strong>Read Jira work:</strong> reads issues, comments and worklogs to give points, runs bonus-rule searches, and finds past work for Start with history.</li><li><strong>Read Jira users:</strong> shows people's names, and checks account types (to skip bots and customers).</li><li><strong>Read groups, users and avatars:</strong> finds the members of the Jira groups you choose for teams, who takes part and who can give awards, and shows people's pictures.</li><li><strong>App storage:</strong> keeps the points, awards, settings and progress listed above.</li><li><strong>Report personal data:</strong> reports the stored account IDs to Atlassian, so Levelboard can erase people whose accounts were closed.</li></ul>
+<h2 id="support">Support</h2>
+<p><a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a></p>
+</main>
+<footer><div class="wrap">Levelboard for Jira is made by Piridi Murali Manohar Kumar (<a href="https://muraliailabs.com/">Murali AI Labs</a>). Contact: <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>.<br>Jira is a trademark of Atlassian. Levelboard is not affiliated with Atlassian, or with Caelor, the maker of Trophies.</div></footer>
+</body>
+</html>
