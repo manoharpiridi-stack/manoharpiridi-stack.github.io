@@ -141,125 +141,161 @@
     });
   }
 
-  // 6. Interactive RoleTime Screenshot Switcher + Auto-Cycle + Fullscreen Lightbox
-  var previewTabs = Array.prototype.slice.call(document.querySelectorAll(".preview-tab"));
-  var previewImg = document.getElementById("roletime-preview-img");
-  var previewCaption = document.getElementById("roletime-preview-caption");
-  var previewFrame = document.querySelector(".preview-frame");
-  var previewStage = document.getElementById("preview-stage");
-  var previewProgressBar = document.getElementById("preview-progress-bar");
-
-  var activeTabIndex = 0;
-  var cycleDuration = 5500;
-  var cycleStart = Date.now();
-  var isPaused = false;
-  var userSelectedManually = false;
-
-  function activateTab(index, animateFade) {
-    if (!previewTabs[index]) return;
-    activeTabIndex = index;
-    var tab = previewTabs[index];
-    var src = tab.getAttribute("data-src");
-    var alt = tab.getAttribute("data-alt");
-    var caption = tab.getAttribute("data-caption");
-
-    previewTabs.forEach(function (t, i) {
-      var active = i === index;
-      t.classList.toggle("active", active);
-      t.setAttribute("aria-selected", String(active));
-    });
-
-    if (previewImg && src) {
-      if (animateFade && !prefersReducedMotion) {
-        previewImg.classList.add("is-fading");
-        setTimeout(function () {
-          previewImg.setAttribute("src", src);
-          if (alt) previewImg.setAttribute("alt", alt);
-          previewImg.classList.remove("is-fading");
-        }, 120);
-      } else {
-        previewImg.setAttribute("src", src);
-        if (alt) previewImg.setAttribute("alt", alt);
-      }
-    }
-
-    if (previewCaption && caption) {
-      previewCaption.textContent = caption;
-    }
-
-    cycleStart = Date.now();
-    if (previewProgressBar) {
-      previewProgressBar.style.width = "0%";
-    }
-  }
-
-  previewTabs.forEach(function (tab, idx) {
-    tab.addEventListener("click", function () {
-      userSelectedManually = true;
-      activateTab(idx, true);
-      if (previewProgressBar) previewProgressBar.style.width = "100%";
-    });
-  });
-
-  if (previewFrame) {
-    previewFrame.addEventListener("mouseenter", function () {
-      isPaused = true;
-    });
-    previewFrame.addEventListener("mouseleave", function () {
-      isPaused = false;
-      cycleStart = Date.now();
-    });
-  }
-
-  if (!prefersReducedMotion && previewTabs.length > 1) {
-    setInterval(function () {
-      if (isPaused || userSelectedManually) return;
-      var elapsed = Date.now() - cycleStart;
-      var pct = Math.min(100, (elapsed / cycleDuration) * 100);
-      if (previewProgressBar) {
-        previewProgressBar.style.width = pct + "%";
-      }
-      if (elapsed >= cycleDuration) {
-        activateTab((activeTabIndex + 1) % previewTabs.length, true);
-      }
-    }, 80);
-  }
-
-  // Lightbox Modal for crisp full-size screenshot inspection
+  // 6. Interactive App Screenshot Switchers (RoleTime + Levelboard) + Shared Fullscreen Lightbox
   var lightbox = document.getElementById("screenshot-lightbox");
   var lightboxImg = document.getElementById("lightbox-img");
   var lightboxTitle = document.getElementById("lightbox-title");
   var lightboxClose = document.getElementById("lightbox-close");
+  var lightboxOpen = false;
+  var lastLightboxTrigger = null;
 
-  function openLightbox() {
-    if (!lightbox || !lightboxImg || !previewImg) return;
-    lightboxImg.setAttribute("src", previewImg.getAttribute("src") || "");
-    lightboxImg.setAttribute("alt", previewImg.getAttribute("alt") || "");
-    if (lightboxTitle && previewCaption) {
-      lightboxTitle.textContent = previewCaption.textContent;
+  function openLightbox(imgEl, captionEl, appTitle, triggerEl) {
+    if (!lightbox || !lightboxImg || !imgEl) return;
+    lightboxImg.setAttribute("src", imgEl.getAttribute("src") || "");
+    lightboxImg.setAttribute("alt", imgEl.getAttribute("alt") || "");
+    if (lightboxTitle) {
+      var captionText = captionEl ? captionEl.textContent : "";
+      lightboxTitle.textContent =
+        appTitle && captionText ? appTitle + " — " + captionText : captionText || appTitle || "";
     }
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
-    isPaused = true;
+    lightboxOpen = true;
+    lastLightboxTrigger = triggerEl || null;
     if (lightboxClose) lightboxClose.focus();
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (!lightbox || !lightboxOpen) return;
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
-    isPaused = false;
+    lightboxOpen = false;
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
+      lastLightboxTrigger.focus();
+    }
+    lastLightboxTrigger = null;
   }
 
-  if (previewStage) {
-    previewStage.addEventListener("click", openLightbox);
-    previewStage.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openLightbox();
+  var previewFrames = Array.prototype.slice.call(
+    document.querySelectorAll(".preview-frame[data-preview-group]")
+  );
+
+  previewFrames.forEach(function (frame) {
+    var tabs = Array.prototype.slice.call(frame.querySelectorAll(".preview-tab"));
+    var img = frame.querySelector("[data-preview-img]");
+    var captionEl = frame.querySelector("[data-preview-caption]");
+    var stage = frame.querySelector("[data-preview-stage]");
+    var bar = frame.querySelector("[data-preview-progress]");
+    var appTitle = frame.getAttribute("data-preview-title") || "";
+    var shouldAutoCycle = frame.getAttribute("data-auto-cycle") === "true";
+
+    var activeIndex = 0;
+    var cycleDuration = 5500;
+    var cycleStart = Date.now();
+    var isHovered = false;
+    var isInView = true;
+    var userSelectedManually = false;
+
+    function activateTab(index, animateFade) {
+      if (!tabs[index]) return;
+      activeIndex = index;
+      var tab = tabs[index];
+      var src = tab.getAttribute("data-src");
+      var alt = tab.getAttribute("data-alt");
+      var caption = tab.getAttribute("data-caption");
+
+      tabs.forEach(function (t, i) {
+        var active = i === index;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+
+      if (img && src) {
+        if (animateFade && !prefersReducedMotion) {
+          img.classList.add("is-fading");
+          setTimeout(function () {
+            img.setAttribute("src", src);
+            if (alt) img.setAttribute("alt", alt);
+            img.classList.remove("is-fading");
+          }, 120);
+        } else {
+          img.setAttribute("src", src);
+          if (alt) img.setAttribute("alt", alt);
+        }
       }
+
+      if (captionEl && caption) {
+        captionEl.textContent = caption;
+      }
+
+      cycleStart = Date.now();
+      if (bar) {
+        bar.style.width = "0%";
+      }
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () {
+        userSelectedManually = true;
+        activateTab(idx, true);
+        if (bar) bar.style.width = "100%";
+      });
     });
-  }
+
+    frame.addEventListener("mouseenter", function () {
+      isHovered = true;
+    });
+    frame.addEventListener("mouseleave", function () {
+      isHovered = false;
+      cycleStart = Date.now();
+    });
+
+    if ("IntersectionObserver" in window && shouldAutoCycle) {
+      var frameIo = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            isInView = entry.isIntersecting;
+            if (isInView) {
+              cycleStart = Date.now();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      frameIo.observe(frame);
+    }
+
+    if (shouldAutoCycle && !prefersReducedMotion && tabs.length > 1) {
+      setInterval(function () {
+        if (isHovered || !isInView || lightboxOpen || userSelectedManually) {
+          if (!userSelectedManually) {
+            cycleStart = Date.now();
+          }
+          return;
+        }
+        var elapsed = Date.now() - cycleStart;
+        var pct = Math.min(100, (elapsed / cycleDuration) * 100);
+        if (bar) {
+          bar.style.width = pct + "%";
+        }
+        if (elapsed >= cycleDuration) {
+          activateTab((activeIndex + 1) % tabs.length, true);
+        }
+      }, 80);
+    }
+
+    if (stage) {
+      stage.addEventListener("click", function () {
+        openLightbox(img, captionEl, appTitle, stage);
+      });
+      stage.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(img, captionEl, appTitle, stage);
+        }
+      });
+    }
+  });
 
   if (lightboxClose) {
     lightboxClose.addEventListener("click", closeLightbox);

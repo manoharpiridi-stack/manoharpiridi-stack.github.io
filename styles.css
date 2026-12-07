@@ -540,17 +540,19 @@ h4 {
   gap: 10px;
 }
 
-.mobile-drawer a {
+.mobile-drawer a:not(.btn) {
   color: var(--ink);
   font-weight: 500;
   padding: 9px 0;
   border-bottom: 1px solid var(--border);
 }
 
+.mobile-drawer .btn {
+  width: 100%;
+}
+
 .mobile-drawer .btn-primary {
   margin-top: 8px;
-  width: 100%;
-  border-bottom: none;
   color: #ffffff;
 }
 
@@ -1304,6 +1306,118 @@ h4 {
 }
 
 /* ==========================================================================
+   Second Jira App Spotlight: Levelboard for Jira
+   ========================================================================== */
+.next-app-card {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.22s ease, box-shadow 0.22s var(--ease);
+}
+
+.next-app-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.next-app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.next-app-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.next-app-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px -6px rgba(11, 18, 32, 0.28);
+}
+
+.next-app-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 3px;
+}
+
+.next-app-id h3 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 800;
+}
+
+.next-app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.12fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.next-app-lead {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.next-app-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.next-app-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.next-app-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.next-app-list strong {
+  color: var(--ink);
+}
+
+.next-app-card .preview-shell {
+  box-shadow: var(--shadow-md);
+}
+
+.next-app-pricing {
+  margin-top: 26px;
+  padding: 24px 28px;
+}
+
+/* ==========================================================================
    Full-Bleed Dark Obsidian Security Architecture Band
    ========================================================================== */
 .section-obsidian {
@@ -2011,7 +2125,8 @@ h4 {
 @media (max-width: 1024px) {
   .hero-grid,
   .about-grid,
-  .boundary-diagram {
+  .boundary-diagram,
+  .next-app-grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -2064,7 +2179,8 @@ h4 {
     grid-template-columns: 1fr;
   }
 
-  .pricing-strip {
+  .pricing-strip,
+  .next-app-card {
     padding: 22px 20px;
   }
 }
