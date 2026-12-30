@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from Trophies to Levelboard</title>
+<meta name="description" content="Trophies – Gamification for Jira runs on Atlassian Connect, which loses support on 31 January 2027. How to set up Levelboard in its place, step by step.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#ffffff;--fg:#172b4d;--muted:#44546f;--line:#dcdfe4;--accent:#0c66e4;--code:#f1f2f4}
+@media (prefers-color-scheme: dark){:root{--bg:#1d2125;--fg:#dee4ea;--muted:#9fadbc;--line:#38414a;--accent:#579dff;--code:#2c333a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:9px}
+header .brand{font-weight:700;font-size:19px}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
+main{padding-top:28px;padding-bottom:56px}
+h1{font-size:32px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-word}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+li{margin:4px 0}
+.notice{background:var(--code);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-top:18px;padding-bottom:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt=""><span class="brand">Levelboard for Jira</span>
+<nav><a href="index.html">User guide</a><a href="switching-from-trophies.html">Switching from Trophies</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a></nav></div></header>
+<main class="wrap">
+<h1 id="switching-from-trophies-to-levelboard">Switching from Trophies to Levelboard</h1>
+<p>Trophies – Gamification for Jira, made by Caelor, is built on Atlassian Connect. Atlassian ends support for Connect on <strong>31 January 2027</strong>. After that, Atlassian "will only address critical security vulnerabilities in Connect", and apps that depend on Connect "may lose functionality or stop working, including without advance notice". In <strong>Atlassian Administration → Apps → Sites → (your site) → Connected apps</strong>, affected apps carry a <strong>LEGACY</strong> tag (<a href="https://support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/">Atlassian's guide for admins</a>).</p>
+<p>On 4 December 2026, the newest version of Trophies on the Marketplace was a Connect version, 1.4.5-AC from 13 June 2024 (<a href="https://marketplace.atlassian.com/rest/2/addons/net.veniture.jira.cloud.trophies4j/versions/latest?hosting=cloud">Marketplace data</a>). If Caelor releases a Forge version, it would appear as a new version on the same Marketplace listing (<a href="https://developer.atlassian.com/platform/marketplace/listing-forge-successor-to-connect-apps">Atlassian</a>). It's worth checking that listing, and asking Caelor about its plans, before you decide.</p>
+<p>Levelboard is a Jira gamification app built on Forge, Atlassian's current app platform. It's made by Murali AI Labs, and it is <strong>not affiliated with Caelor</strong>.</p>
+<h2 id="your-trophies-points-can-t-be-copied">Your Trophies points can't be copied</h2>
+<p>As far as we can tell, Trophies keeps its points, awards and achievements on Caelor's own servers, not in your Jira site, so no other app can read them. We worked this out from Trophies' public app file and help pages, not from a test install:</p>
+<ul><li><strong>The app file</strong> sends your Jira activity to Caelor's server (<code>trophiesjira.cloudapp.caelor.com</code>) and loads Trophies' pages from there. It doesn't declare any data stored inside Jira (<a href="https://marketplace.atlassian.com/download/apps/1223472/version/1004005/descriptor">Trophies' app file</a>).</li><li><strong>The help pages</strong> describe a <strong>Reset Data</strong> option and a 30-day activity view, but no export (<a href="https://caelor-apps.atlassian.net/wiki/spaces/TROPHIES/pages/16388443/App+Configuration">App Configuration</a>, <a href="https://caelor-apps.atlassian.net/wiki/spaces/TROPHIES/pages/16388544/Dashboard">Dashboard</a>).</li></ul>
+<p>If Caelor can give you an export of your data, email us. We can't promise an import, but we'll tell you honestly what's possible.</p>
+<h2 id="what-you-can-do-instead">What you can do instead</h2>
+<ul><li><strong>Start with history.</strong> Levelboard can give points for past Jira work: issues resolved and issues created, plus any bonus rules they match, in the projects you choose, since a date you pick. Past comments and work logged aren't counted. Points are dated when the work happened, so past weeks and months fill in too. Running it again never counts the same work twice.</li><li><strong>Carry totals over by hand (optional).</strong> An admin can give each person a starting balance with <strong>Give or remove points by hand</strong>, using a note such as "Carried over from Trophies". These points are dated on the day you add them, so they also count in that week's and month's leaderboards.</li></ul>
+<p>The new totals won't match Trophies exactly, because the two apps count different things in different ways.</p>
+<h2 id="how-trophies-features-map-to-levelboard">How Trophies' features map to Levelboard</h2>
+<p>Trophies features come from its <a href="https://marketplace.atlassian.com/download/apps/1223472/version/1004005/descriptor">app file</a> and help pages: <a href="https://caelor-apps.atlassian.net/wiki/spaces/TROPHIES/pages/16388443/App+Configuration">App Configuration</a>, <a href="https://caelor-apps.atlassian.net/wiki/spaces/TROPHIES/pages/16388544/Dashboard">Dashboard</a>, <a href="https://caelor-apps.atlassian.net/wiki/spaces/TROPHIES/pages/16388575/Create+Groups">Create Groups</a> and <a href="https://caelor-apps.atlassian.net/wiki/spaces/TROPHIES/pages/16388622/FAQs">FAQs</a>.</p>
+<div class="table"><table><thead><tr><th>In Trophies</th><th>In Levelboard</th></tr></thead><tbody>
+<tr><td>Points for Jira activity. The app file lists 15 kinds, including issues created and updated, comments, work logged, attachments, issue links, sprints, boards, versions and projects</td><td>Points for four kinds: <strong>issue resolved</strong> (moved to Done), <strong>issue created</strong>, <strong>comment added</strong> and <strong>work logged</strong>. Each has its own points and switch. Attachments, links, sprints, boards, versions and projects don't earn points.</td></tr>
+<tr><td>Points per event, editable</td><td>The same: you set the points per activity</td></tr>
+<tr><td>Daily limits</td><td>A <strong>daily cap</strong> per person on activity points</td></tr>
+<tr><td>Custom events with filters, e.g. points for resolving high-priority tasks</td><td><strong>Bonus rules:</strong> extra points when a resolved issue matches a Jira search (JQL), which can filter on priority, labels, custom fields and more</td></tr>
+<tr><td>Achievements that admins define, with icons and conditions</td><td><strong>Built-in badges:</strong> for resolving 1, 10, 50 and 100 issues, for receiving and giving awards, and for being active 7 working days in a row. Admins can't create their own badges yet.</td></tr>
+<tr><td>Levels that admins define</td><td><strong>Levels</strong> that admins define, with five ready-made ones</td></tr>
+<tr><td>Awards with a name, points and an icon, and a daily limit</td><td><strong>Award types</strong> with a name and points, a note of up to 200 characters, a daily limit per giver, and a choice of who can give: everyone or chosen Jira groups. Award types have no icons.</td></tr>
+<tr><td>Rankings by day, week, month, year and overall</td><td>Leaderboards by <strong>week, month, quarter, year and all time</strong>, plus earlier periods. There's no daily ranking.</td></tr>
+<tr><td>Ranking groups, public and private, which users can also create</td><td><strong>Team leaderboards</strong> from Jira groups that admins choose. Users can't create their own groups.</td></tr>
+<tr><td>Chart comparing up to 5 users</td><td>Not in Levelboard yet</td></tr>
+<tr><td>Activity view of the last 30 days</td><td><strong>My points:</strong> each person's last 30 point changes, level progress, badges and awards received</td></tr>
+<tr><td>Turn projects on or off</td><td>All projects, or only the ones you choose</td></tr>
+<tr><td>Opt users out, or let users choose to take part</td><td>Admins can exclude people, limit taking part to chosen Jira groups, and allow people to opt out themselves</td></tr>
+<tr><td>Point unit and time zone</td><td>The same: a name for points (for example "XP") and a time zone, plus the day the week starts</td></tr>
+<tr><td>Reset Data</td><td><strong>Reset everything</strong>, after typing a confirmation</td></tr>
+<tr><td>Browser push notifications</td><td>Not in Levelboard yet. People see their points on the app's pages.</td></tr>
+<tr><td>Trophies for Confluence, with a shared dashboard</td><td>Not in Levelboard yet: Jira only</td></tr></tbody></table></div>
+<p><strong>Not in Levelboard yet:</strong> Confluence, a rewards store where people spend points, push notifications, custom badges, a Jira dashboard gadget, Jira Service Management events (such as SLAs), and comparison charts. If your team relies on one of these, email us before you switch, and we'll tell you honestly whether and when we can help.</p>
+<p><strong>Also in Levelboard:</strong></p>
+<ul><li><strong>Start with history</strong>, for past work.</li><li><strong>Fair play:</strong> no points for issues closed within a set number of minutes of being created.</li><li><strong>Points given or removed by hand</strong>, with a note.</li><li><strong>Quarterly</strong> leaderboards.</li><li><strong>Your data stays inside Atlassian.</strong> Levelboard keeps its data in Atlassian's Forge storage for your site and sends nothing outside Atlassian.</li></ul>
+<h2 id="step-by-step">Step by step</h2>
+<ol><li><strong>Write down your Trophies setup.</strong> Take screenshots of its points per event, custom events, levels, awards, projects and users. If you want to carry totals over by hand, note each person's overall points too.</li><li><strong>Install Levelboard</strong> from the Atlassian Marketplace. It's free for up to 10 users, and larger teams can try it free for 30 days (<a href="https://developer.atlassian.com/platform/marketplace/knowledge-base/licensing-faq/">Atlassian licensing FAQ</a>).</li><li><strong>Open the settings.</strong> In Jira's sidebar, under <strong>Apps</strong>, find <strong>Levelboard</strong>, click <strong>⋯ (More actions)</strong> and choose <strong>App settings</strong> (see the <a href="index.html">user guide</a>, section 1). Set your <strong>time zone</strong> first, then the name for points.</li><li><strong>Set the ways to earn</strong> to match your Trophies points, and set the <strong>daily cap</strong>.</li><li><strong>Turn Trophies' custom events into bonus rules.</strong> Write each filter as a Jira search, and test it in Jira's issue search first.</li><li><strong>Set up awards:</strong> the award types and their points, the daily limit, and who can give.</li><li><strong>Copy your levels.</strong></li><li><strong>Choose who takes part:</strong> projects, groups, exclusions, and whether people may opt out. Then choose the Jira groups to show as <strong>teams</strong>.</li><li><strong>Run Start with history</strong> for the projects and period you want. You can start with a short period and extend it later.</li><li><strong>Optional: carry totals over by hand</strong>, as described above.</li><li><strong>Tell your team.</strong> Show them the leaderboard and <strong>My points</strong>, and how to give an award.</li><li><strong>When you're happy, uninstall Trophies.</strong> Both apps can run side by side while you compare. Before uninstalling, save any screenshots you want to keep, and ask Caelor what happens to the data it holds.</li></ol>
+<h2 id="your-data">Your data</h2>
+<p>Levelboard keeps its data in Atlassian's Forge storage for your site and sends nothing outside Atlassian. See the <a href="index.html">user guide</a> and the <a href="privacy.html">privacy policy</a>.</p>
+<h2 id="help">Help</h2>
+<p>Email <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>. We reply within one business day (Monday to Friday, 10:00 to 18:00 India time, GMT+5:30).</p>
+<p>Trophies – Gamification for Jira is a product of Caelor. Levelboard is not affiliated with, or endorsed by, Caelor.</p>
+</main>
+<footer><div class="wrap">Levelboard for Jira is made by Piridi Murali Manohar Kumar (<a href="https://muraliailabs.com/">Murali AI Labs</a>). Contact: <a href="mailto:support@muraliailabs.com">support@muraliailabs.com</a>.<br>Jira is a trademark of Atlassian. Levelboard is not affiliated with Atlassian, or with Caelor, the maker of Trophies.</div></footer>
+</body>
+</html>
